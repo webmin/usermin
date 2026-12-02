@@ -261,7 +261,7 @@ if ($body && $body->{'data'} =~ /\S/) {
 	if ($body eq $textbody) {
 		# Show plain text
 		$bodycontents = "<pre>";
-		$bodycontents .= $calendars->{'text'}
+		$bodycontents .= &html_escape($calendars->{'text'})
 			if ($calendars->{'text'});
 		foreach my $l (&wrap_lines(&eucconv($body->{'data'}),
 					$userconfig{'wrap_width'})) {

@@ -1,4 +1,9 @@
 ## Changelog
+#### 2.590 (December 21, 2026)
+* Fix unescaped host name in HTTP tunnel connection errors
+* Fix garbled Japanese system information labels
+* Fix escape text from a calendar invite
+
 #### 2.580 (November 21, 2026)
 * Fix command injection in mailbox folder deletion, unsafe attachment previews and path traversal in attachment ZIP downloads [#142](https://github.com/webmin/usermin/issues/142)
 * Fix IMAP batch folder deletion and handling of quoted and UTF-7 folder names

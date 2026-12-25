@@ -62,7 +62,7 @@ $host || &error(&text('link_eurl', $config{'url'}));
 $path = $path eq "/" ? $page : $page.$path;
 #&error("$host $port $ssl $meth $path");
 $con = &make_http_connection($host, $port, $ssl, $meth, $path);
-&error($con) if (!ref($con));
+&error(&html_escape($con)) if (!ref($con));
 
 # Send request headers
 &write_http_connection($con, "Host: $host\r\n");

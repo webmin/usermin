@@ -52,6 +52,7 @@ if ($can_type->('time')) {
    eval "use DateTime; use DateTime::Locale; use DateTime::TimeZone;";
    if (!$@) {
       $tm = make_date(time(), { get => 'complete' });
+      utf8::encode($tm) if (utf8::is_utf8($tm));
       }
    push(@table, { 'desc' => $text{'right_time'},
                   'value' => $tm,

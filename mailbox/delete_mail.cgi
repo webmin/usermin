@@ -9,6 +9,7 @@ our (%text, %in, %userconfig, %gconfig);
 
 require './mailbox-lib.pl';
 &ReadParse();
+$ENV{'REQUEST_METHOD'} eq 'POST' || &error($text{'mail_epost'});
 my @ids = sort { $a <=> $b } split(/\0/, $in{'d'});
 my @folders = &list_folders_sorted();
 my ($folder) = grep { $_->{'index'} == $in{'folder'} } @folders;

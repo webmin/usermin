@@ -363,7 +363,7 @@ push(@grid, &ui_form_start("edit_sig.cgi").
 
 # Show button to delete all mail in folder
 if (@mail && ($folder->{'trash'} || $userconfig{'show_delall'})) {
-	push(@grid, &ui_form_start("delete_mail.cgi").
+	push(@grid, &ui_form_start("delete_mail.cgi", "post").
 		    &ui_hidden("folder", $folder->{'index'}).
 		    &ui_hidden("all", 1).
 		    &ui_submit($folder->{'trash'} ? $text{'mail_deltrash'}

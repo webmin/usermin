@@ -6,12 +6,14 @@ require './gnupg-lib.pl';
 &ReadParse();
 @keys = &list_keys();
 $key = $keys[$in{'idx'}];
+# Without a name, gpg would export every key
+$key && $key->{'name'}->[0] =~ /\S/ || &error($text{'key_egone'});
 
 # Work out command-line args
 $args = "--armor" if (!$in{'format'});
-$cmd = "$gpgpath $args $args --export \"$key->{'name'}->[0]\"";
+$cmd = "$gpgpath $args $args --export ".quotemeta($key->{'name'}->[0]);
 if ($in{'smode'}) {
-	$cmd .= "; $gpgpath $args --export-secret-keys \"$key->{'name'}->[0]\"";
+	$cmd .= "; $gpgpath $args --export-secret-keys ".quotemeta($key->{'name'}->[0]);
 	}
 
 if ($in{'mode'}) {

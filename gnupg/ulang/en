@@ -81,6 +81,7 @@ key_trust_4=Fully trusted
 key_changetrust=Change
 key_del=Delete Key
 key_deldesc=Remove this key from your system, preventing it from being used for signing, encryption or decryption.
+key_egone=The selected key no longer exists
 key_revoked=<font color=red>Revoked</font>
 key_got=<font color=#00aa00>Imported</font>
 key_miss=Available

@@ -5,6 +5,7 @@ require './gnupg-lib.pl';
 &ReadParse();
 @keys = &list_keys();
 $key = $keys[$in{'idx'}];
+$key && $key->{'name'}->[0] =~ /\S/ || &error($text{'key_egone'});
 ($del) = grep { /^delete_(\d+)$/ } keys %in;
 
 if ($in{'add'}) {
@@ -16,7 +17,7 @@ if ($in{'add'}) {
 		$in{'name'} =~ s/\s+$//;
 		}
 
-	$cmd = "$gpgpath --edit-key \"$key->{'name'}->[0]\"";
+	$cmd = "$gpgpath --edit-key ".quotemeta($key->{'name'}->[0]);
 	($fh, $fpid) = &foreign_call("proc", "pty_process_exec", $cmd);
 	&wait_for($fh, "command>");
 	syswrite($fh, "adduid\n");
@@ -50,7 +51,7 @@ elsif ($del =~ /^delete_(\d+)$/) {
 	if (@{$key->{'name'}} == 1) {
 		&error($text{'owner_elast'});
 		}
-	$cmd = "$gpgpath --edit-key \"$key->{'name'}->[0]\"";
+	$cmd = "$gpgpath --edit-key ".quotemeta($key->{'name'}->[0]);
 	($fh, $fpid) = &foreign_call("proc", "pty_process_exec", $cmd);
 	local %keymap;
 	while(1) {
@@ -90,7 +91,7 @@ else {
 	$in{'trust'} || &error($text{'trust_echoice'});
 	&ui_print_header(undef, $text{'trust_title'}, "");
 
-	$cmd = "$gpgpath --edit-key \"$key->{'name'}->[0]\"";
+	$cmd = "$gpgpath --edit-key ".quotemeta($key->{'name'}->[0]);
 	($fh, $fpid) = &foreign_call("proc", "pty_process_exec", $cmd);
 	&wait_for($fh, "command>");
 	syswrite($fh, "trust\n");

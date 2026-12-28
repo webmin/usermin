@@ -1,5 +1,6 @@
 ## Changelog
 #### 2.590 (December 21, 2026)
+* Fix command injection through GnuPG key names when exporting keys, editing owners or changing trust levels
 * Fix unescaped host name in HTTP tunnel connection errors
 * Fix garbled Japanese system information labels
 * Fix escape text from a calendar invite

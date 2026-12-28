@@ -1,6 +1,10 @@
 ## Changelog
-#### 2.590 (December 21, 2026)
+#### 2.591 (December 28, 2026)
 * Fix command injection through GnuPG key names when exporting keys, editing owners or changing trust levels
+* Fix inline email images loading without a Referer header
+* Fix missing images and clipped text in HTML email printouts
+
+#### 2.590 (December 21, 2026)
 * Fix unescaped host name in HTTP tunnel connection errors
 * Fix garbled Japanese system information labels
 * Fix escape text from a calendar invite

@@ -8,6 +8,7 @@ no warnings 'uninitialized';
 our (%text, %in);
 
 use Socket;
+our $trust_unknown_referers = 2; # Inline images may load without a Referer header.
 require './mailbox-lib.pl';
 
 &ReadParse();

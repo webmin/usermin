@@ -400,7 +400,7 @@ if ($in{'refresh'}) {
 # Prints HTML for previous/next page arrows
 sub show_arrows
 {
-my $link = "index.cgi?folder=".$in{'folder'};
+my $link = "index.cgi?folder=".&urlize($in{'folder'});
 my $left = $in{'start'} ?
            $link."&start=".($in{'start'}-$perpage) : undef;
 my $right = int($in{'start'})+$perpage < @mail ?

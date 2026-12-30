@@ -175,20 +175,20 @@ if (@attach) {
 			push(@titles, "$mailbox::text{'view_sub'}<br>$size");
 			}
 		elsif ($a->{'filename'}) {
-			push(@titles, &mailbox::decode_mimewords($a->{'filename'}).
-				      "<br>$size");
 			$fn = &mailbox::decode_mimewords($a->{'filename'});
+			push(@titles, &html_escape($fn)."<br>$size");
 			push(@detach, [ $a->{'idx'}, $fn ]);
 			}
 		else {
-			push(@titles, "$a->{'type'}<br>$size");
+			push(@titles, &html_escape($a->{'type'})."<br>$size");
 			$a->{'type'} =~ /\/(\S+)$/;
 			$fn = "file.$1";
 			push(@detach, [ $a->{'idx'}, $fn ]);
 			}
 		$fn =~ s/ /_/g;
 		$fn =~ s/\#/_/g;
-		$fn = &html_escape($fn);
+		$fn =~ s/\//_/g;
+		$fn = &urlize($fn);
 		if ($a->{'type'} eq 'message/rfc822') {
 			push(@links, "view_mail.cgi?idx=$in{'idx'}$subs&sub=$a->{'idx'}");
 			}
@@ -197,7 +197,9 @@ if (@attach) {
 			}
 		push(@icons, "/mailbox/images/boxes.gif");
 		}
-	&icons_table(\@links, \@titles, \@icons, 8);
+	# Always open attachments in their own tab. A theme that loads links in
+	# the background would parse the sender's HTML inside this page.
+	&icons_table(\@links, \@titles, \@icons, 8, "target=_blank");
 	print "</td></tr></table><p>\n";
 	}
 

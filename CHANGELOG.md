@@ -1,5 +1,6 @@
 ## Changelog
 #### 2.591 (December 30, 2026)
+* Fix HTML emails running actions as the logged-in user when opened, such as emptying the inbox
 * Fix command injection through GnuPG key names when exporting keys, editing owners or changing trust levels
 * Fix links on other websites running scripts in a logged-in user's inbox
 * Fix spam messages running scripts or opening pages as the logged-in user through their attachments

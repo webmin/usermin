@@ -1,6 +1,10 @@
 ## Changelog
-#### 2.591 (December 28, 2026)
+#### 2.591 (December 30, 2026)
 * Fix command injection through GnuPG key names when exporting keys, editing owners or changing trust levels
+* Fix links on other websites running scripts in a logged-in user's inbox
+* Fix spam messages running scripts or opening pages as the logged-in user through their attachments
+* Fix scripts hidden in attachment names running in the image slideshow
+* Fix links in plain-text emails acting as the logged-in user, and open web links in a new window
 * Fix inline email images loading without a Referer header
 * Fix missing images and clipped text in HTML email printouts
 
